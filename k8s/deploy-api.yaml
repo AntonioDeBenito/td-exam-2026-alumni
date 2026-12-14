@@ -14,6 +14,6 @@ spec:
     spec:
       containers:
         - name: api-gw
-          image: <placeholder> #aqui poner el nombre de la imagen de las apis (creo que hay que ponerlo en git como variable)
+          image: "${IMAGE_NAME_API}:${GITHUB_SHA}"
           ports:
             - containerPort: 3000
