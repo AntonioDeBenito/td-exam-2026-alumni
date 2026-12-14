@@ -6,12 +6,12 @@ on:
       - main
 
 env:
-  PROJECT_ID: ${{ <placeholder> }}
-  GKE_CLUSTER: ${{ <placeholder> }}
-  GKE_ZONE: ${{ <placeholder> }}
-  IMAGE_NAME_ROUTER: gcr.io/${{ <placeholder> }}/router
-  IMAGE_NAME_API: gcr.io/${{ <placeholder> }}/api-gw
-  IMAGE_NAME_STORE: gcr.io/${{ <placeholder> }}/backend-storage
+  PROJECT_ID: ${{ vars.GCP_PROJECT_ID }}
+  GKE_CLUSTER: ${{ vars.GKE_CLUSTER }}
+  GKE_ZONE: ${{ vars.GKE_ZONE }}
+  IMAGE_NAME_ROUTER: gcr.io/${{ vars.PROJECT_ID }}/router
+  IMAGE_NAME_API: gcr.io/patata/api-gw
+  IMAGE_NAME_STORE: gcr.io/${{ vars.PROJECT_ID }}/backend-storage
 jobs:
   deploy:
     runs-on: ubuntu-latest

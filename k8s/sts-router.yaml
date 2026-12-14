@@ -7,25 +7,26 @@ spec:
   replicas: 1
   selector:
     matchLabels:
-      app: <placeholder>
+      app: my-router
   template:
     metadata:
       labels:
-        app: <placeholder>
+        app: my-router
     spec:
       containers:
         - name: router
-          image: <placeholder>
+          image: <placeholder> #poner el nombre de la imagen del router
           ports:
             - containerPort: 3000
           volumeMounts:
-            - name: <placeholder>
+            - name: volume-router
               mountPath: /data
   volumeClaimTemplates:
     - metadata:
-        name: <placeholder>
+        name: volume-router
       spec:
-        accessModes: <placeholder>
+        accessModes: 
+          - ReadWriteOnce
         storageClassName: standard
         resources:
           requests:

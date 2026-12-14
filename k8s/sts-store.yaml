@@ -3,29 +3,30 @@ kind: StatefulSet
 metadata:
   name: sts-storage
 spec:
-  serviceName: <placeholder>
+  serviceName: svc-storage
   replicas: 1
   selector:
     matchLabels:
-      app: <placeholder>
+      app: my-storage
   template:
     metadata:
       labels:
-        app: <placeholder>
+        app: my-storage
     spec:
       containers:
         - name: storage
-          image: <placeholder>
+          image: <placeholder> #aqui poner lo que se ponga en git
           ports:
             - containerPort: 3000
           volumeMounts:
-            - name: <placeholder>
+            - name: volume-storage
               mountPath: /data
   volumeClaimTemplates:
     - metadata:
-        name: <placeholder>
+        name: volume-storage
       spec:
-        accessModes: <placeholder>
+        accessModes: 
+          - ReadWriteOnce
         storageClassName: standard
         resources:
           requests:
