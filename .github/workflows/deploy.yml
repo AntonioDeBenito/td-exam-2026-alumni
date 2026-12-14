@@ -10,7 +10,7 @@ env:
   GKE_CLUSTER: ${{ vars.GKE_CLUSTER }}
   GKE_ZONE: ${{ vars.GKE_ZONE }}
   IMAGE_NAME_ROUTER: gcr.io/${{ vars.GCP_PROJECT_ID }}/router
-  IMAGE_NAME_API: gcr.io/patata/api-gw
+  IMAGE_NAME_API: gcr.io/${{ vars.GCP_PROJECT_ID }}/api-gw
   IMAGE_NAME_STORE: gcr.io/${{ vars.GCP_PROJECT_ID }}/backend-storage
 jobs:
   deploy:

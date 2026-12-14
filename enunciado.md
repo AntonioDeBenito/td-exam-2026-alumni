@@ -40,7 +40,7 @@ Responder al cuestionario `examen_td_2026_abril.md`. Cada pregunta puntúa solo 
 ### Challenge 2: La puerta de entrada (1 punto)
 **Objetivo:** Desplegar el API gateway y exponerlo al mundo exterior.
 * **Tarea 1:** Completar el Deployment `deploy-api`, con **2 réplicas**.
-* **Tarea 2:** Completar el Service `svc-api`, accesible desde Internet en el **puerto 80**.
+* **Tarea 2:** Completar el Service `svc-api`, accesible desde Internet en el **puerto 80**.dd
 
 ### Challenge 3: Para toda la vida… (1,5 puntos)
 **Objetivo:** Desplegar los servicios con estado.
