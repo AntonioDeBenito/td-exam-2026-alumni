@@ -1,6 +1,6 @@
 resource "google_container_cluster" "primary" {
-  name     = <placeholder>
-  location = <placeholder>
+  name     = var.gcp-cluster-name
+  location = var.gcp-region
 
   remove_default_node_pool = true
   initial_node_count       = 1
@@ -11,13 +11,13 @@ resource "google_container_cluster" "primary" {
 }
 
 resource "google_container_node_pool" "primary_nodes" {
-  name       = "${<placeholder>}-node-pool"
+  name       = "${var.gcp-cluster-name}-node-pool"
   cluster    = google_container_cluster.primary.name
-  location   = <placeholder>
-  node_count = <placeholder>
+  location   = var.gcp-region
+  node_count =var.gcp-node-count
 
   node_config {
-    machine_type = <placeholder>
+    machine_type = "e2-small"
     disk_size_gb = "20"
     oauth_scopes = [
       "https://www.googleapis.com/auth/cloud-platform",
